@@ -106,7 +106,7 @@ const LESSONS = {
      t: "The Arabs who remain come from two great families.",
      trees: [
       { name: "Qahtān", place: "Yemen",
-        nodes: ["Qahtān", { branch: [["Jurhum"], [GAP, "Saba’", { branch: [["Himyar"], ["Kindah"], ["Azd", GAP, "*Aws and Khazraj"]] }]] }] },
+        nodes: ["Qahtān", { branch: [["Jurhum"], [GAP, "Saba’", { branch: [["Himyar"], ["Kindah"], ["Azd", GAP, "*Aws and Khazraj"]] }]] }] },
       { name: "Ismā‘īl", place: "Makkah",
         nodes: ["Ibrāhīm", "Ismā‘īl", GAP, "‘Adnān", GAP, "Kinānah", GAP, "Quraysh", GAP, "Hāshim", "‘Abd al-Muttalib", "‘Abdullāh", "*Muhammad ﷺ"] }
      ],
@@ -4815,7 +4815,7 @@ CREDITS.push(["o-bow", "A composite bow (cut out)", "Metropolitan Museum of Art"
 
 /* Headline behind the subject: covers whose photo has open sky above a dome, rock, dune or castle.
    tb = where the bottom of the title sits, as % of the photo's height; the subject hides the bottom of the letters. */
-Object.entries({ isra: { tb: 27 }, arrive: { tb: 27 }, suraqah: { tb: 39 }, tabuk: { tb: 20.5, ta: 'flex-end' }, hunayn: { tb: 30 }, idols: { tb: 53.5 } })
+Object.entries({ isra: { tb: 28, fs: 7.7 }, arrive: { tb: 28, fs: 7.7 }, suraqah: { tb: 39 }, tabuk: { tb: 20.5, ta: 'flex-end' }, hunayn: { tb: 30 }, idols: { tb: 53.5 } })
   .forEach(([id, d]) => { if (LESSONS[id]) LESSONS[id].deep = d; });
 
 /* "?" book cards: the question shows, the answer is inside the book. book = where the answer starts in the text (true = all of it). */

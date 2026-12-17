@@ -688,7 +688,7 @@ figure.pol .kb img{animation:kb 14s ease-out both}
 @keyframes kbd{from{transform:scale(1.08)}}
 .cover.hero.deep .cut{position:absolute;left:4.5cqw;right:4.5cqw;top:calc(var(--tb) * .8cqw);transform:translateY(-100%);gap:.9cqw 2.6cqw;justify-content:var(--ta,flex-start)}
 .cover.hero.deep .cw{gap:.5cqw}
-.cover.hero.deep .cut i{font-size:8.5cqw}
+.cover.hero.deep .cut i{font-size:var(--fs,8.5cqw)}
 .cover.hero.deep .flap{position:absolute;z-index:2;left:4.5cqw;bottom:4cqw;margin:0}
 .cover.hero.dusk .hfg,.cover.hero.deep.dusk .hbg{animation:kbd 32s linear both,nightf 4.5s ease-in-out 1s forwards}
 .cover.hero.dusk:not(.deep) .hfg{animation:czoom 32s linear both,nightf 4.5s ease-in-out 1s forwards}
@@ -865,6 +865,113 @@ figure.pol .kb img{animation:kb 14s ease-out both}
 .wl-home{width:100%;margin-top:8px;color:#fff;background:rgb(7 11 28/.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:wlUp .5s 1.75s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.wl,.wl *{animation-duration:.01s!important;animation-delay:0s!important}.wl-cl img{transform:none}}
 .sawn{white-space:nowrap}
+
+/* SPACING (owner, 17 Dec: "sort the margins out, not edge to edge"). One side margin --g, one column --col, one set of gaps:
+   12 between things in a set, 16 heading to content and between paragraphs, 24 between blocks, 32 between sections.
+   Every screen's text, pictures, buttons, icons and progress bar start and end on the same two lines. */
+:root{--g:24px;--col:640px;--wide:calc(var(--col) + 2*var(--g))}
+@media(max-width:350px){:root{--g:18px}}
+@media(min-width:700px){:root{--g:32px}}
+.home,.card,.nav,.bar,.prog,.sheet,.hkt{max-width:var(--wide)}
+.home{padding:max(32px,calc(env(safe-area-inset-top) + 16px)) max(var(--g),env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(var(--g),env(safe-area-inset-left))}
+.home h1{margin:0 0 24px}
+h2.sec{margin:32px 0 12px}
+#carry .sec{margin-top:0}
+.home .row,.home .crow{width:calc(100% + 16px);margin:0 -8px;padding:12px 8px}
+.home .carry .row{width:100%;margin:0;padding:12px 16px}
+.home .crow>svg:last-child,.home .row>svg:last-child{margin-right:-6px}
+.foot{gap:24px;margin-top:32px;padding-top:16px}
+.tl{max-width:none;margin:16px 0;overflow:visible}
+.wall{margin:0 calc(-1*var(--g));padding:10px var(--g) 24px;scroll-padding:0 var(--g);
+ -webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 var(--g),#000 calc(100% - var(--g)),transparent calc(100% - 2px));mask-image:linear-gradient(90deg,transparent 2px,#000 var(--g),#000 calc(100% - var(--g)),transparent calc(100% - 2px))}
+.sbook{padding:16px}
+/* the icons are drawn inside bigger tap areas, so the tap area is pulled out until the drawn line sits on the margin */
+.bar{padding:8px calc(var(--g) - 15px) 0 calc(var(--g) - 13px)}
+.prog{padding:0 var(--g)}
+.prog .ib{margin-left:-17px;margin-right:-6px}
+.prog .ib[disabled]{display:none}
+.segs{padding-left:0;padding-right:0}
+.pcam{left:calc(100% * var(--p,0))}
+.card{padding:18px var(--g) 24px}
+.nav{padding:12px var(--g) 16px}
+.card h2{margin:0 0 16px;line-height:1.24}
+.card .again{margin:0 0 12px}
+.card p{margin:0 0 16px}
+.card p:last-child{margin-bottom:0}
+.card p.why,.card p.fb,.fb{margin:24px 0 0}
+.card .why2{margin:12px 0 0}
+figure{margin:0 0 24px}figure img{border-radius:var(--r)}figure.pol img{border-radius:1px}
+figure.pol{margin:6px 6px 28px}
+figure.after{margin-top:8px}
+.duo{gap:16px;margin:0 0 24px}.duo figure.pol{margin:4px}
+.pinmap,.qt,.scene,.tabs,.night,.pp{margin-bottom:24px}
+.mapwrap,.opts,.ask,.trio,.pgrid,.obs,.sortitem,.sentence{margin-top:0}
+.opts,.ask,.mcols,.tfb,.sortgrid,.chips,.trio,.rv,.placed,.tbs,.gopts,.gphotos{gap:12px}
+.placed{margin:0 0 12px}.placed:empty{display:none}
+.sortitem,.sentence{margin-bottom:16px}
+.tfrow{padding:16px 0}.card h2+.tfrow{border-top:0;padding-top:0}.tfrow p{margin:0 0 12px}
+.pgrid{gap:6px;margin:0 -3px}
+.sheet:focus{outline:0}
+@media(max-width:480px){.sortgrid{gap:8px}.sortgrid .opt{padding:10px 8px}.sortgrid .opt b{font-size:15px;letter-spacing:-.01em}.sortgrid .opt span{font-size:14px}
+ .duo{gap:12px}.duo figure.pol{padding:8px 8px 0}.duo figure.pol .tag{font-size:15px;padding:8px 0 10px}}
+.trees:has(> .tree:only-child){grid-template-columns:1fr}
+.verse{padding-top:0}
+.cover.hero{margin:0 0 24px;border-radius:var(--r)}
+.card > .cover.hero:not(.deep){padding:clamp(110px,22vh,170px) 16px 16px}
+/* small phones: smaller letters, and the picture never gets shorter than its title */
+@media(max-width:350px),(max-height:620px){.cover.hero:not(.deep) .cut i{font-size:26px}.card > .cover.hero:not(.deep){padding-top:20px;min-height:max-content}}
+.deck{margin:8px calc(-1*var(--g)) 0;-webkit-mask-image:linear-gradient(90deg,transparent 2px,#000 var(--g),#000 calc(100% - var(--g)),transparent calc(100% - 2px));mask-image:linear-gradient(90deg,transparent 2px,#000 var(--g),#000 calc(100% - var(--g)),transparent calc(100% - 2px))}
+.cover.hero .hbg,.cover.hero.deep .hbg,.cover.hero.deep .hfg{-webkit-mask-image:none;mask-image:none}
+.sand{margin:0 0 8px;border-radius:var(--r)}
+/* the ending fits one screen: a smaller stamp book, so the whole map shows above the button */
+.done .pp{width:min(100%,270px);margin:0 auto 24px}
+.done .pp .pg.r .vs{zoom:.86}
+.done > .map{width:auto;max-width:100%;max-height:max(200px,calc(100dvh - 540px));margin:0 auto}
+.arm{min-width:max-content;padding:0 3px}.branch .branch .node.hl{width:min-content}
+@media(max-width:480px){.node{font-size:15px;padding:6px 8px}}@media(max-width:350px){.node{font-size:13px;padding:6px}}
+@media(min-width:700px){.trees:has(> .tree + .tree){grid-template-columns:3fr 2fr}}
+.sheet{padding-left:var(--g);padding-right:var(--g)}
+.sheet .shut{margin:0 -16px}
+.sheet h3{margin:0 0 16px}.sheet p{margin:0 0 16px}
+.side h2.sec{margin:24px 6px 8px}
+.tst{padding-left:max(var(--g),env(safe-area-inset-left));padding-right:max(var(--g),env(safe-area-inset-right))}
+.tst>*{max-width:var(--col)}.tbar .ib{margin-right:-15px}
+.tqq,.tend{gap:24px}
+.hkt{padding-left:var(--g);padding-right:var(--g)}
+.gwrap{padding:16px var(--g) 32px}.gbar{padding:8px calc(var(--g) - 15px) 0 var(--g)}
+
+/* BUTTONS (owner, 17 Dec: "square button then a pill button"). One corner for everything you press or type in: --rb.
+   Action buttons are all the same green block with a solid bottom edge (56 high across the page, 48 inside a card).
+   Answers are white boxes with a thin line. Only a button that is just an icon is a circle. Labels you cannot press are 8px. */
+:root{--edge:light-dark(#084b48,#2f8c84);--rb:14px} /* --rb, not --r: cards that sit at a tilt use --r for the tilt */
+.btn,.btn.main,.tapme,.play,.cbtn,.ask button,.ask input,.opt,.chip,.pm,.row,.crow,.carry .row,.sortitem,.trio div,.rv li,.placed li,.pgrid button,.gin,.upd,.streak,.gnames span,.ttl{border-radius:var(--rb)}
+.tapme,.play,.cbtn,.ask button{height:48px;padding:0 24px;border:0;background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:700;box-shadow:0 4px 0 var(--edge)}
+.tapme:active,.play:active,.cbtn:active,.ask button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.play{padding:0 24px 0 18px;margin:0 0 4px}
+.tapme,.cbtn{width:fit-content;margin:24px auto 4px}
+.ask button,.ask input{height:56px}
+.btn.main{box-shadow:0 4px 0 var(--edge);margin-bottom:4px}
+.btn.main:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn.main[disabled]{box-shadow:0 4px 0 var(--edge)}
+.btn.alt{height:56px;font-size:19px;font-weight:700}
+.ay .play{width:40px;height:40px;padding:0;margin:0 10px 0 0;border-radius:50%;background:var(--accent-bg);color:var(--accent);box-shadow:none}
+.card .again{border-radius:8px;padding:5px 10px}
+.tabs{border-radius:var(--r)}.tabs button{border-radius:11px}
+.rv li{padding:16px;border:1.5px solid var(--line);box-shadow:none}
+/* TAP SIZE: at least 44 each way for anything a finger presses (the voice notes of 17 Dec). The little circles on the timeline are
+   too close together for that, and the same chapters are listed right under it, so it is a picture only. */
+.link,.more:not(.info),.back-link,.home-link{min-height:44px;min-width:44px}
+.link,.more:not(.info){text-align:left}
+.wl-hold{border-radius:var(--rb)}
+.stkin h2{margin:0 0 30px}
+.wl-home{height:56px;font-size:19px;font-weight:700}
+.card:has(.rv li) > .cover.hero:not(.deep){padding-top:20px;min-height:max-content}
+.tabs button{height:44px}
+.ay .play{width:44px;height:44px}
+.pm{height:44px}
+.tl,.tl .cd{pointer-events:none}
+.sheet li a{display:inline-block;padding:12px 10px;margin:-12px -10px}
+@media(max-width:350px){.sortgrid .opt{padding:10px 6px}.sortgrid .opt b{font-size:13px}.sortgrid .opt span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -905,13 +1012,13 @@ figure.pol .kb img{animation:kb 14s ease-out both}
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" tabindex="-1"><div class="shut"><button class="ib" id="sheetX" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l10 10M16 6L6 16"/></svg></button></div><div id="sheetBody"></div></div>
 
 <script src="map.js"></script>
-<script src="recite.js?v=2026-12-16g"></script>
-<script src="poem.js?v=2026-12-16g"></script>
-<script src="content.js?v=2026-12-16g"></script>
-<script src="rounds.js?v=2026-12-16g"></script>
+<script src="recite.js?v=2026-12-17a"></script>
+<script src="poem.js?v=2026-12-17a"></script>
+<script src="content.js?v=2026-12-17a"></script>
+<script src="rounds.js?v=2026-12-17a"></script>
 <script>
 {
-const APP_VERSION = '2026-12-16g';
+const APP_VERSION = '2026-12-17a';
 const $ = id => document.getElementById(id);
 const IMG = n => `img/${n}.webp`, TH = n => `img/th/${n}.webp`;
 /* fetch pictures before they are needed, once each, when the phone is not busy */
@@ -1117,6 +1224,8 @@ function zoomTo(keys, minW = 520, pad = 380) {
   const x = Math.min(Math.max(cx - w / 2, 0), MAP.viewW - w), y = Math.min(Math.max(cy - h / 2, 0), MAP.viewH - h);
   return [x, y, w, h];
 }
+/* how far 24 screen pixels are in the map's own units: a tap that close to the right spot always counts (a finger needs 44 across) */
+const finger = svg => 24 / svg.getScreenCTM().a;
 const svgPoint = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
 const placePts = keys => {
   const out = [], seen = new Set();
@@ -1233,7 +1342,7 @@ function crowHTML(c) {
 function timeline() {
   const n = COURSE.length, x = k => 30 + k * (940 / (n - 1));
   const named = { c2: ['Born'], c4: ['Revelation', 'start'], c9: ['Hijrah'], c16: ['Passed away'] };
-  let s = `<svg class="tl" viewBox="0 -70 1000 185" role="img" aria-label="The chapters along his life, from before his birth to his passing"><line class="base" pathLength="1" x1="${x(0)}" y1="40" x2="${x(n - 1)}" y2="40"/>`;
+  let s = `<svg class="tl" viewBox="16 -70 968 185" role="img" aria-label="The chapters along his life, from before his birth to his passing"><line class="base" pathLength="1" x1="${x(0)}" y1="40" x2="${x(n - 1)}" y2="40"/>`;
   COURSE.forEach((c, k) => {
     const d = chDone(c), all = (c.lessons || []).length + (c.plan || []).length, nm = named[c.id];
     if (nm) { const tx = nm[1] ? x(k) - 16 : x(k), an = nm[1] || 'middle'; s += `<text class="ev" x="${tx}" y="100" text-anchor="${an}">${nm[0]}</text>`; }
@@ -1469,7 +1578,7 @@ function render(anim = true) {
   const card = cards()[i];
   const h = card ? (VIEW[card.type] || VIEW.story)(card) : endCard(C);
   const stg = $('stage'), top = stg.scrollTop;
-  stg.innerHTML = `<div class="card ${anim ? (dir > 0 ? 'in-f' : 'in-b') + ' deal' : ''}">${i === pre.length && card ? `<div class="cover hero${C.night ? ' dusk' : ''}${C.deep ? ' deep' : ''}" style="--photo:url(${C.deep ? `img/d-${ch}.webp` : IMG((card.type === 'story' && card.img) || C.thumb)})${C.deep ? `;--fg:url(img/d-${ch}-fg.webp);--tb:${C.deep.tb};--ta:${C.deep.ta || 'flex-start'}` : ''}"><div class="hbg"></div>${cut(C.title)}${C.deep ? '<div class="hfg"></div>' : ''}</div>` : ''}${card && card.again ? '<p class="again">Have another go</p>' : card && card.warm ? '<p class="again">From last time</p>' : ''}${h}</div>`;
+  stg.innerHTML = `<div class="card ${anim ? (dir > 0 ? 'in-f' : 'in-b') + ' deal' : ''}">${i === pre.length && card ? `<div class="cover hero${C.night ? ' dusk' : ''}${C.deep ? ' deep' : ''}" style="--photo:url(${C.deep ? `img/d-${ch}.webp` : IMG((card.type === 'story' && card.img) || C.thumb)})${C.deep ? `;--fg:url(img/d-${ch}-fg.webp);--tb:${C.deep.tb};--ta:${C.deep.ta || 'flex-start'}${C.deep.fs ? ';--fs:' + C.deep.fs + 'cqw' : ''}` : ''}"><div class="hbg"></div>${cut(C.title)}${C.deep ? '<div class="hfg"></div>' : ''}</div>` : ''}${card && card.again ? '<p class="again">Have another go</p>' : card && card.warm ? '<p class="again">From last time</p>' : ''}${h}</div>`;
   if (anim) { stg.querySelectorAll('.opts .opt,.chip,.tfrow,.pgrid>button,.sortgrid>div,.trio>div,.sortitem,.tree .node,.placed li').forEach((e, k) => e.style.setProperty('--k', Math.min(k, 12))); runFlaps(stg); }
   stg.scrollTop = anim ? 0 : top;
   $('prev').disabled = i === 0 && step === 0;
@@ -1802,8 +1911,9 @@ WIRE.seas = c => {
   svg.addEventListener('click', e => {
     const k = st.k || 0; if (k >= c.tasks.length) return;
     const ll = unproj(...svgPoint(svg, e));
-    const hit = Object.keys(SEAPOLY).find(s => inPoly(ll, SEAPOLY[s]));
-    const [want, d] = c.tasks[k];
+    const [want, d] = c.tasks[k], [px, py] = svgPoint(svg, e), f = finger(svg);
+    let hit = Object.keys(SEAPOLY).find(s => inPoly(ll, SEAPOLY[s]));
+    if (!hit) for (let i = 0; i < 32; i++) { const a = i * Math.PI / 8, q = i < 16 ? f / 2 : f; if (inPoly(unproj(px + q * Math.cos(a), py + q * Math.sin(a)), SEAPOLY[want])) { hit = want; break; } }
     if (hit === want) { st.k = k + 1; tone('ok'); if (st.k >= c.tasks.length) { st.done = true; setReady(true); } rerender(); }
     else fb(hit ? `That is ${SEANAME[hit]}. Look to the ${DIRW[d]}.` : `Look to the ${DIRW[d]}.`);
   });
@@ -1819,7 +1929,7 @@ WIRE.tapmap = c => {
   svg.addEventListener('click', e => {
     if (st.done) return;
     const xy = svgPoint(svg, e), ll = unproj(...xy);
-    if (inPoly(ll, R.poly) || Math.hypot(ll[0] - R.c[0], ll[1] - R.c[1]) < 2.2) { st.done = true; st.hint = null; setReady(true); tone('ok'); }
+    if (inPoly(ll, R.poly) || Math.hypot(ll[0] - R.c[0], ll[1] - R.c[1]) < Math.max(2.2, finger(svg) / KX)) { st.done = true; st.hint = null; setReady(true); tone('ok'); }
     else { st.miss = [...(st.miss || []), xy]; st.hint = dirTo(ll, R.c); if (st.miss.length >= 4) { st.done = true; st.hint = null; setReady(true); } }
     rerender();
   });
@@ -1847,7 +1957,7 @@ function chPath() {
   const ol = document.querySelector('#lists .list'); if (!ol || view !== 'home') return;
   ol.querySelectorAll('.chpath,.chpin').forEach(e => e.remove());
   const nums = [...ol.querySelectorAll('.crow .num')]; if (nums.length < 2) return;
-  const r0 = ol.getBoundingClientRect(), pts = nums.map(n => { const r = n.getBoundingClientRect(); return [r.left - r0.left + r.width / 2, r.top - r0.top + r.height / 2]; });
+  const r0 = ol.getBoundingClientRect(), pts = nums.map(n => { /* layout places, not getBoundingClientRect: the rows may still be sliding in */ let x = n.offsetWidth / 2, y = n.offsetHeight / 2; for (let e = n; e && e !== ol; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; });
   const d = 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L'), y0 = pts[0][1], y1 = pts[pts.length - 1][1], L = y1 - y0;
   ol.insertAdjacentHTML('afterbegin', `<svg class="chpath" width="${r0.width}" height="${r0.height}" aria-hidden="true"><path class="all" d="${d}"/><clipPath id="chClip"><rect id="chRect" x="-20" y="0" width="${r0.width + 40}" height="0"/></clipPath><path class="done" id="chDone" clip-path="url(#chClip)" d="${d}"/></svg><span class="chpin" id="chPin" aria-hidden="true"></span>`);
   const done = $('chDone'), rect = $('chRect'), pin = $('chPin'), x = pts[0][0];
@@ -1951,7 +2061,7 @@ WIRE.mfind = c => {
   svg.addEventListener('click', e => {
     if (st.done) return;
     const [x, y] = svgPoint(svg, e);
-    if (Math.hypot(x - tx, y - ty) < (c.r || 120)) { st.done = true; st.hint = null; setReady(true); tone('ok'); }
+    if (Math.hypot(x - tx, y - ty) < Math.max(c.r || 120, finger(svg))) { st.done = true; st.hint = null; setReady(true); tone('ok'); }
     else { st.miss = [...(st.miss || []), [x, y]]; st.hint = dirTo(mkll(x, y), [T[1], T[0]]); if (st.miss.length >= 4) { st.done = true; st.hint = null; setReady(true); } }
     rerender();
   });
@@ -2507,6 +2617,6 @@ addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate()
 setTimeout(checkUpdate, 4000);
 }
 </script>
-<script src="game.js?v=2026-12-16g"></script>
+<script src="game.js?v=2026-12-17a"></script>
 </body>
 </html>
