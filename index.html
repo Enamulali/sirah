@@ -750,7 +750,7 @@ figure.pol .kb img{animation:kb 14s ease-out both}
 .slot.fresh{cursor:pointer}
 .slot.fresh .sti{box-shadow:0 0 0 5px #f1ede4,0 0 0 6px rgb(0 0 0/.09),0 1px 1.5px rgb(0 0 0/.28)}
 .slot.fresh .sti{animation:nudge 1.6s ease-in-out infinite}
-#book:empty{display:none}
+
 .stko{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgb(20 16 10/.55);overflow-y:auto;animation:fadeIn .25s both}
 @keyframes fadeIn{from{opacity:0}}
 .stkin{width:100%;max-width:440px;padding:22px 20px 20px;border-radius:22px;background:var(--bg);box-shadow:0 30px 60px -20px rgb(0 0 0/.5);text-align:center;animation:whyUp .4s var(--ease) both}
@@ -1043,6 +1043,7 @@ html.big .cont .ctt{font-size:24px}
 .tline li{animation:rowIn .4s calc(var(--k,0) * 45ms + .15s) var(--ease) both}
 .aerr{animation:whyUp .35s var(--ease) both}
 @media(prefers-reduced-motion:reduce){.cont,.cont .pb i,.crow .num.full svg,.tline::before,.tline li,.aerr{animation:none}}
+#book:empty{display:none}
 </style>
 </head>
 <body>
@@ -1085,13 +1086,13 @@ html.big .cont .ctt{font-size:24px}
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" tabindex="-1"><div class="shut"><button class="ib" id="sheetX" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l10 10M16 6L6 16"/></svg></button></div><div id="sheetBody"></div></div>
 
 <script src="map.js"></script>
-<script src="recite.js?v=2026-12-21b"></script>
-<script src="poem.js?v=2026-12-21b"></script>
-<script src="content.js?v=2026-12-21b"></script>
-<script src="rounds.js?v=2026-12-21b"></script>
+<script src="recite.js?v=2026-12-21c"></script>
+<script src="poem.js?v=2026-12-21c"></script>
+<script src="content.js?v=2026-12-21c"></script>
+<script src="rounds.js?v=2026-12-21c"></script>
 <script>
 {
-const APP_VERSION = '2026-12-21b';
+const APP_VERSION = '2026-12-21c';
 const $ = id => document.getElementById(id);
 const IMG = n => `img/${n}.webp`, TH = n => `img/th/${n}.webp`;
 /* fetch pictures before they are needed, once each, when the phone is not busy */
@@ -1454,7 +1455,7 @@ function renderHome() {
   const C = view !== 'home' && COURSE.find(c => c.id === view), wide = WIDE.matches, nx = nextUp();
   $('carry').innerHTML = nx && !C ? contHTML(nx) : '';
   $('wall').innerHTML = C ? '' : wallHTML();
-  $('book').innerHTML = C ? '' : bookHTML();
+  $('book').innerHTML = '';   /* owner, 21 Dec: the sticker book is out */
   homeSky();
   if (C) prefetch((C.lessons || []).map(id => LESSONS[id] && (LESSONS[id].deep ? `img/d-${id}.webp` : IMG(LESSONS[id].thumb))));
   else setTimeout(() => prefetch(ORDER.map(id => LESSONS[id] && TH(LESSONS[id].thumb))), 1200);
@@ -2378,7 +2379,7 @@ function finish() {
   const on = () => { const n = nextCh(); if (n) location.replace('#l-' + n); else leave(); };
   const go = () => HOOKS[ch] && nextCh() && !S.done[nextCh()] ? hook(ch, nextCh(), on) : on();
   const C = chapterOf(ch);
-  if (C && STICKERS[C.id] && !(S.stk || {})[C.id] && chFull(C)) stickerMoment(C, endLabel(), go); else go();
+  go();
 }
 
 $('next').onclick = next; $('prev').onclick = prev;
@@ -2731,6 +2732,6 @@ addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate()
 setTimeout(checkUpdate, 4000);
 }
 </script>
-<script src="game.js?v=2026-12-21b"></script>
+<script src="game.js?v=2026-12-21c"></script>
 </body>
 </html>
