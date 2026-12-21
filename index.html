@@ -109,7 +109,7 @@ h2.sec{font-size:19px;font-weight:650;margin:30px 0 10px}
 .carry .row{border:1.5px solid var(--line);background:var(--surface);padding:12px}
 #carry .sec{margin-top:4px}
 #carry:empty{display:none}
-.foot{display:flex;gap:22px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
 .link{color:var(--accent);font-size:15px;font-weight:600;padding:12px 0}
 @media(min-width:900px){
  .home{max-width:760px;padding-top:44px}
@@ -533,11 +533,11 @@ figure.pol .kb img{animation:kb 14s ease-out both}
 .side .row .t{font-size:16px}
 .side .home-link{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;padding:10px 6px}
 .side .home-link svg{width:18px;height:18px}
-@media(max-width:1099px){
+@media(max-width:999px){
  .side{position:fixed;left:0;top:0;bottom:0;z-index:15;transform:translateX(-102%);transition:transform .26s var(--ease);box-shadow:0 0 40px rgb(0 0 0/.2);width:min(320px,86vw)}
  .side.open{transform:none}
 }
-@media(min-width:1100px){#menuBtn{display:none}.ttl.static{display:flex}.dscrim{display:none!important}}
+@media(min-width:1000px){#menuBtn{display:none}.ttl.static{display:flex}.dscrim{display:none!important}}
 .dscrim{position:fixed;inset:0;z-index:14;background:rgb(0 0 0/.38);opacity:0;transition:opacity .2s}
 .dscrim.open{opacity:1}
 
@@ -782,7 +782,7 @@ figure.pol .kb img{animation:kb 14s ease-out both}
 .side .poemrow{display:none}
 .poemrow .pi{width:52px;height:40px;border-radius:7px;display:grid;place-items:center;flex:none;background:var(--accent-bg);color:var(--accent)}
 .poemrow .pi svg{width:22px;height:22px;stroke-width:1.8}
-@media(min-width:1100px){#poemBtn{display:none}.side .poemrow{display:flex}}
+@media(min-width:1000px){#poemBtn{display:none}.side .poemrow{display:flex}}
 .poem .lead{font-size:15px;font-weight:650;color:var(--accent);margin:4px 0 2px}
 .poem .track{height:6px;border-radius:3px;background:var(--line);margin:18px 0 2px;overflow:hidden}
 .poem .track i{display:block;height:100%;width:0;background:var(--accent)}
@@ -972,11 +972,83 @@ figure.after{margin-top:8px}
 .tl,.tl .cd{pointer-events:none}
 .sheet li a{display:inline-block;padding:12px 10px;margin:-12px -10px}
 @media(max-width:350px){.sortgrid .opt{padding:10px 6px}.sortgrid .opt b{font-size:13px}.sortgrid .opt span{font-size:12px}}
+
+/* ---------- from the mock-up (21 Dec) ---------- */
+/* 1. the next lesson, as a card with its picture */
+.cont{display:block;width:100%;text-align:left;padding:0;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--rb);overflow:hidden;transition:transform .12s var(--ease)}
+.cont:active{transform:scale(.985)}
+.cont img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;background:var(--land)}
+.cont .cb{display:flex;flex-direction:column;gap:8px;padding:16px}
+.cont .ck{color:var(--accent);font-size:15px;font-weight:700;line-height:1.3}
+.cont .ctt{font-size:22px;font-weight:700;line-height:1.2;text-wrap:balance}
+.cont .pb{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.cont .pb i{display:block;height:100%;background:var(--accent)}
+.cont .btn.main{display:flex;align-items:center;justify-content:center;margin:8px 0 5px}
+@media(min-width:700px){.cont{display:grid;grid-template-columns:46% 1fr}.cont img{height:100%;min-height:210px;aspect-ratio:auto}.cont .cb{padding:20px;justify-content:center}}
+/* 2. answers lettered A, B, C; the letter turns into the tick or the cross */
+:is(#qo,.tqq) .opt .lt{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule);font-size:15px;font-weight:700;line-height:1;color:var(--ink);background:var(--bg)}
+:is(#qo,.tqq) .opt .lt svg{width:20px;height:20px;margin:0;padding:0;background:none;border-radius:0;color:inherit}
+:is(#qo,.tqq) .opt.right .lt{background:#fff;border-color:#fff;color:var(--good)}
+:is(#qo,.tqq) .opt.wrong .lt{background:var(--bad);border-color:var(--bad);color:#fff}
+/* 3. finished chapters get a tick; the chapter you are in is lit */
+.crow .num.full,.home .list .crow .num.full{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.crow .num.full svg{width:22px;height:22px}
+.crow.here,.home .list .crow.here{background:var(--accent-bg)}
+.chhd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:32px 0 8px}
+.chhd h2.sec{margin:0}
+.chhd .link{min-height:44px;padding:0 0 0 12px}
+/* 4. the timeline */
+.tline{list-style:none;margin:8px 0 0;padding:0 0 0 28px;position:relative}
+.tline::before{content:"";position:absolute;left:8px;top:12px;bottom:28px;width:3px;border-radius:2px;background:var(--rule)}
+.sheet .tline li{position:relative;padding:12px 0 0;border:0;text-align:left;font-size:inherit}
+.sheet .tline li.same{padding-top:0}
+.sheet:has(.tline) h3{text-align:left}
+.tline li::before{content:"";position:absolute;left:-26px;top:19px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-sizing:border-box}
+.tline li.same::before{top:15px;width:10px;height:10px;left:-24px;border-width:2px}
+.tline li.done::before{background:var(--accent)}
+.tline .ty{display:block;color:var(--accent);font-weight:800;font-size:16px;line-height:1.2;padding:0 0 2px}
+.tline button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;text-align:left;font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
+.tline li.same::before{top:15px}
+.tline button svg{flex:none;width:20px;height:20px;color:var(--accent)}
+/* 5. a recitation that will not load says so */
+.aerr{font-size:16px;line-height:1.45;font-weight:600;color:var(--bad);margin:12px 0 0;text-align:center;text-wrap:pretty}
+/* 6. wide iPads: chapters in a panel on the left, the rest beside it */
+.hnav{display:none}
+@media(min-width:1000px){
+ .hnav{display:block;position:fixed;left:0;top:0;bottom:0;width:320px;z-index:2;background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) 20px 32px max(20px,env(safe-area-inset-left))}
+ .hnav .chhd{margin-top:16px}
+ .hnav .list .crow .num{background:var(--surface)}
+ .hnav .list .crow .num.full{background:var(--accent)}
+ .hnav .chpin{box-shadow:0 0 0 3px var(--surface),0 0 0 4.5px var(--accent),0 0 16px 5px rgb(232 176 74/.45)}
+ .home{margin-left:max(320px,calc(320px + (100% - 320px - var(--wide)) / 2));margin-right:auto}
+ body.in-ch .home h1,body.in-ch .home .left{display:none}
+ body.in-ch .back-link{margin-top:0}
+}
+/* 8. larger text, for those who want it */
+html.big .card p,html.big .verse .e,html.big .tfrow p{font-size:22px}
+html.big .card h2{font-size:29px}
+html.big :is(.quiz,.tqq,#pool) .opt{font-size:21px}
+html.big .why,html.big .tnx p{font-size:20px}
+html.big .fb{font-size:21px}
+html.big .sheet p,html.big .sheet li{font-size:19px}
+html.big .row .t,html.big .crow .t,html.big .tline button{font-size:19px}
+html.big .cont .ctt{font-size:24px}
+/* movement for the new pieces only */
+.cont{animation:whyUp .5s .15s var(--ease) both}
+.cont .pb i{transform-origin:left;animation:barIn .7s .65s var(--ease) both}
+@keyframes barIn{from{transform:scaleX(0)}}
+.crow .num.full svg{animation:dotIn .4s calc(var(--n,0) * 40ms + .5s) cubic-bezier(.2,1.6,.4,1) both}
+.tline::before{transform-origin:top;animation:lineIn .9s .1s var(--ease) both}
+@keyframes lineIn{from{transform:scaleY(0)}}
+.tline li{animation:rowIn .4s calc(var(--k,0) * 45ms + .15s) var(--ease) both}
+.aerr{animation:whyUp .35s var(--ease) both}
+@media(prefers-reduced-motion:reduce){.cont,.cont .pb i,.crow .num.full svg,.tline::before,.tline li,.aerr{animation:none}}
 </style>
 </head>
 <body>
 <main class="home" id="home">
  <div class="sky" id="sky" aria-hidden="true"></div>
+ <nav class="hnav" id="hnav" aria-label="Chapters"></nav>
  <h1 id="homeH">The Life of the Prophet <span class="saw">ﷺ</span></h1>
  <div id="carry"></div>
  <div id="wall"></div>
@@ -988,6 +1060,7 @@ figure.after{margin-top:8px}
   <button class="link" id="poemLink">The poem</button>
   <button class="link" id="credBtn">Credits</button>
   <button class="link" id="sndBtn"></button>
+  <button class="link" id="tszBtn"></button>
  </div>
 </main>
 
@@ -1012,13 +1085,13 @@ figure.after{margin-top:8px}
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" tabindex="-1"><div class="shut"><button class="ib" id="sheetX" aria-label="Close"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l10 10M16 6L6 16"/></svg></button></div><div id="sheetBody"></div></div>
 
 <script src="map.js"></script>
-<script src="recite.js?v=2026-12-17a"></script>
-<script src="poem.js?v=2026-12-17a"></script>
-<script src="content.js?v=2026-12-17a"></script>
-<script src="rounds.js?v=2026-12-17a"></script>
+<script src="recite.js?v=2026-12-21a"></script>
+<script src="poem.js?v=2026-12-21a"></script>
+<script src="content.js?v=2026-12-21a"></script>
+<script src="rounds.js?v=2026-12-21a"></script>
 <script>
 {
-const APP_VERSION = '2026-12-17a';
+const APP_VERSION = '2026-12-21a';
 const $ = id => document.getElementById(id);
 const IMG = n => `img/${n}.webp`, TH = n => `img/th/${n}.webp`;
 /* fetch pictures before they are needed, once each, when the phone is not busy */
@@ -1036,6 +1109,7 @@ function lessonImgs(id) {
 }
 const TICK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>';
 const CROSS = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>';
+const LET = 'ABCD', ltr = (k, mark) => `<b class="lt" aria-hidden="true">${mark || LET[k]}</b>`;
 const CHEV = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4l6 6-6 6"/></svg>';
 const PLAY = '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.8v12.4c0 .6.7 1 1.2.7l9.6-6.2c.5-.3.5-1 0-1.3L7.2 3.1C6.7 2.8 6 3.2 6 3.8z"/></svg>';
 const PAUSE = '<svg viewBox="0 0 20 20" fill="currentColor"><rect x="5" y="3.5" width="3.6" height="13" rx="1"/><rect x="11.4" y="3.5" width="3.6" height="13" rx="1"/></svg>';
@@ -1334,9 +1408,9 @@ function rowHTML(id, cls = '') {
   return `<button class="row ${cls}" data-l="${id}"><img src="${TH(c.thumb)}" alt="" width="76" height="57" decoding="async"><span class="t">${fx(c.title)}${prog}</span>${end}</button>`;
 }
 const planRow = t => `<div class="row plan"><span class="ph" aria-hidden="true"></span><span class="t">${fx(t)}</span></div>`;
-function crowHTML(c) {
-  const all = lessonsIn(c), d = chDone(c);
-  return `<button class="crow" data-c="${c.id}"><span class="num">${chNum(c)}</span><span class="t">${fx(c.title)}<span class="pips" aria-label="${d} of ${all.length} lessons done">${all.map(x => `<i class="${x.id && S.done[x.id] ? 'on' : ''}"></i>`).join('')}</span></span>${CHEV}</button>`;
+function crowHTML(c, here) {
+  const all = lessonsIn(c), d = chDone(c), full = chFull(c);
+  return `<button class="crow${here ? ' here' : ''}" data-c="${c.id}"><span class="num${full ? ' full' : ''}"${full ? ` aria-label="Chapter ${chNum(c)}, finished"` : ''}>${full ? TICK : chNum(c)}</span><span class="t">${fx(c.title)}<span class="pips" aria-label="${d} of ${all.length} lessons done">${all.map(x => `<i class="${x.id && S.done[x.id] ? 'on' : ''}"></i>`).join('')}</span></span>${CHEV}</button>`;
 }
 /* the chapters as a path along his life: evenly spaced, with the turning points named */
 function timeline() {
@@ -1357,25 +1431,42 @@ function timeline() {
 }
 const verseCard = k => { for (const id in LESSONS) for (const c of LESSONS[id].cards) if (c.type === 'verse' && c.key === k) return c; };
 let view = 'home';
+/* iPads held wide: the chapters stay in a panel on the left */
+const WIDE = matchMedia('(min-width:1000px)');
+WIDE.addEventListener('change', () => renderHome());
+/* the lesson to go to next: the one left half-way, else the one after the last opened, else the first not done */
+function nextUp() {
+  const k = S.last ? ORDER.indexOf(S.last) : -1;
+  if (k >= 0 && LESSONS[S.last] && !S.done[S.last]) return S.last;
+  for (let j = k + 1; j < ORDER.length; j++) if (LESSONS[ORDER[j]] && !S.done[ORDER[j]]) return ORDER[j];
+  return ORDER.find(id => LESSONS[id] && !S.done[id]) || null;
+}
+function contHTML(id) {
+  const c = LESSONS[id], C = chapterOf(id), at = S.done[id] ? 0 : S.at[id] || 0, going = at > 0;
+  return `<button class="cont" data-l="${id}"><img src="${IMG(c.thumb)}" alt="" decoding="async"><span class="cb"><span class="ck">${fx(C.title)}</span><span class="ctt">${fx(c.title)}</span>${going ? `<span class="pb"><i style="width:${Math.round(100 * at / c.cards.length)}%"></i></span>` : ''}<span class="btn main">${going ? 'Carry on' : 'Start'}</span></span></button>`;
+}
 function renderHome() {
   if (!$('homeH').dataset.cut) { $('homeH').dataset.cut = 1; $('homeH').innerHTML = `${cut('The Life of the Prophet')}<span class="hs"><span class="saw">ﷺ</span></span>`; }
   queueMicrotask(() => document.querySelectorAll('#lists li').forEach((li, k) => li.style.setProperty('--n', Math.min(k, 18))));
   document.body.classList.toggle('in-ch', view !== 'home');
   queueMicrotask(() => document.dispatchEvent(new CustomEvent('sirah:home', { detail: view !== 'home' ? view : null })));
   $('timeline').innerHTML = timeline();
-  const last = S.last && LESSONS[S.last] && !S.done[S.last] && S.at[S.last] > 0 ? S.last : null;
-  const C = view !== 'home' && COURSE.find(c => c.id === view);
-  $('carry').innerHTML = last && !C ? `<h2 class="sec">Carry on</h2><div class="carry">${rowHTML(last)}</div>` : '';
+  const C = view !== 'home' && COURSE.find(c => c.id === view), wide = WIDE.matches, nx = nextUp();
+  $('carry').innerHTML = nx && !C ? contHTML(nx) : '';
   $('wall').innerHTML = C ? '' : wallHTML();
   $('book').innerHTML = C ? '' : bookHTML();
   homeSky();
   if (C) prefetch((C.lessons || []).map(id => LESSONS[id] && (LESSONS[id].deep ? `img/d-${id}.webp` : IMG(LESSONS[id].thumb))));
   else setTimeout(() => prefetch(ORDER.map(id => LESSONS[id] && TH(LESSONS[id].thumb))), 1200);
+  const cur = S.last && chapterOf(S.last), here = C ? C.id : cur && !chFull(cur) ? cur.id : null;
+  const chList = `<div class="chhd"><h2 class="sec">Chapters</h2><button class="link" id="tlBtn">Timeline</button></div><ol class="list">${COURSE.map(c => `<li>${crowHTML(c, c.id === here)}</li>`).join('')}</ol>`;
+  $('hnav').innerHTML = wide ? chList : '';
+  if (wide) setTimeout(chPath, reduce ? 0 : 950);
   if (C) {
-    $('lists').innerHTML = `<button class="back-link" id="allCh">${BACK}All chapters</button><h2 class="chh"><span class="num" aria-label="Chapter ${chNum(C)}">${chNum(C)}</span>${fx(C.title)}</h2><ol class="list">${lessonsIn(C).map(x => `<li>${x.id ? rowHTML(x.id) : planRow(x.t)}</li>`).join('')}</ol>`;
+    $('lists').innerHTML = `<button class="back-link" id="allCh">${BACK}${wide ? 'Home' : 'All chapters'}</button><h2 class="chh"><span class="num" aria-label="Chapter ${chNum(C)}">${chNum(C)}</span>${fx(C.title)}</h2><ol class="list">${lessonsIn(C).map(x => `<li>${x.id ? rowHTML(x.id) : planRow(x.t)}</li>`).join('')}</ol>`;
   } else {
-    $('lists').innerHTML = `${TEST.ready() ? `<div class="carry tyk"><button class="row" id="tykBtn"><span class="num" aria-hidden="true">?</span><span class="t">Test your knowledge</span>${CHEV}</button></div>` : ''}<h2 class="sec">Chapters</h2><ol class="list">${COURSE.map(c => `<li>${crowHTML(c)}</li>`).join('')}</ol>`;
-    setTimeout(chPath, reduce ? 0 : 950);
+    $('lists').innerHTML = `${TEST.ready() ? `<div class="carry tyk"><button class="row" id="tykBtn"><span class="num" aria-hidden="true">?</span><span class="t">Test your knowledge</span>${CHEV}</button></div>` : ''}${wide ? '' : chList}`;
+    if (!wide) setTimeout(chPath, reduce ? 0 : 950);
   }
 }
 function renderSide() {
@@ -1391,6 +1482,7 @@ $('home').addEventListener('click', e => {
   const c = e.target.closest('[data-c]'); if (c) { location.hash = 'c-' + c.dataset.c; return; }
   if (e.target.closest('#allCh')) { location.hash = 'home'; return; }
   if (e.target.closest('#tykBtn')) { TEST.pushed = true; location.hash = 'test'; return; }
+  if (e.target.closest('#tlBtn')) { timelineSheet(); return; }
   const v = e.target.closest('[data-v]'); if (v) openVerse(v.dataset.v);
   const k = e.target.closest('[data-stk]'); if (k) { const C = COURSE.find(c => c.id === k.dataset.stk); stickerMoment(C, 'Done', renderHome); }
 });
@@ -1875,8 +1967,11 @@ function ayahPlayer(box, R) {
   const light = n => words.forEach((w, k) => w.classList.toggle('on', k + 1 === n));
   const loop = () => { const t = a.currentTime * 1000, s = R.s.find(s => t >= s[1] && t < s[2]); light(s ? s[0] : 0); if (!a.paused) raf = requestAnimationFrame(loop); };
   const small = btn.hasAttribute('aria-label'), icon = () => { const t = a.paused ? 'Listen' : 'Pause'; btn.innerHTML = (a.paused ? PLAY : PAUSE) + (small ? '' : `<span>${t}</span>`); if (small) btn.setAttribute('aria-label', t); if (a.paused && aud !== a) light(0); };
+  const anchor = btn.closest('.ay') || btn;
+  const err = on => { let p = anchor.nextElementSibling; if (!(p && p.classList.contains('aerr'))) p = null; if (!on) { if (p) p.remove(); return; } if (!p) { p = document.createElement('p'); p.className = 'aerr'; p.setAttribute('role', 'status'); anchor.after(p); } p.textContent = 'The recitation didn’t load. Check the internet and try again.'; };
   a.onplay = () => { icon(); loop(); }; a.onpause = icon; a.onended = () => { light(0); icon(); };
-  a.tog = () => { if (a.paused) { if (a.ended) a.currentTime = 0; a.play().catch(() => {}); } else a.pause(); };
+  a.onerror = () => { err(true); icon(); }; a.onplaying = () => err(false);
+  a.tog = () => { if (a.error) { a.src = R.f; a.load(); } if (a.paused) { if (a.ended) a.currentTime = 0; a.play().catch(() => {}); } else a.pause(); };
   a.word = n => { const s = R.s.find(s => s[0] === n); if (s) { a.currentTime = s[1] / 1000 + .01; a.play().catch(() => {}); } };
   return a;
 }
@@ -1954,7 +2049,7 @@ WIRE.obj = c => {
 
 /* ---------- home: a dotted path through the chapters, drawn as you scroll ---------- */
 function chPath() {
-  const ol = document.querySelector('#lists .list'); if (!ol || view !== 'home') return;
+  const wide = WIDE.matches, ol = document.querySelector(wide ? '#hnav .list' : '#lists .list'); if (!ol || (!wide && view !== 'home')) return;
   ol.querySelectorAll('.chpath,.chpin').forEach(e => e.remove());
   const nums = [...ol.querySelectorAll('.crow .num')]; if (nums.length < 2) return;
   const r0 = ol.getBoundingClientRect(), pts = nums.map(n => { /* layout places, not getBoundingClientRect: the rows may still be sliding in */ let x = n.offsetWidth / 2, y = n.offsetHeight / 2; for (let e = n; e && e !== ol; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [x, y]; });
@@ -1962,9 +2057,9 @@ function chPath() {
   ol.insertAdjacentHTML('afterbegin', `<svg class="chpath" width="${r0.width}" height="${r0.height}" aria-hidden="true"><path class="all" d="${d}"/><clipPath id="chClip"><rect id="chRect" x="-20" y="0" width="${r0.width + 40}" height="0"/></clipPath><path class="done" id="chDone" clip-path="url(#chClip)" d="${d}"/></svg><span class="chpin" id="chPin" aria-hidden="true"></span>`);
   const done = $('chDone'), rect = $('chRect'), pin = $('chPin'), x = pts[0][0];
   const upd = () => {
-    if (!done.isConnected) { removeEventListener('scroll', upd); return; }
+    if (!done.isConnected) { removeEventListener('scroll', upd); $('hnav').removeEventListener('scroll', upd); $('lists').removeEventListener('scroll', upd); return; }
     /* follow how far the page has scrolled, so it always starts at the first chapter whatever the screen height */
-    const ls = $('lists'), sc = ls && ls.scrollHeight > ls.clientHeight + 1 ? ls : document.scrollingElement;
+    const ls = $('lists'), sc = wide ? $('hnav') : ls && ls.scrollHeight > ls.clientHeight + 1 ? ls : document.scrollingElement;
     const max = sc.scrollHeight - sc.clientHeight;
     const p = max > 1 ? Math.min(Math.max(sc.scrollTop / max, 0), 1) : 0, at = y0 + p * L;
     rect.setAttribute('height', at.toFixed(1));
@@ -1973,7 +2068,7 @@ function chPath() {
     { let k = 0; while (k < pts.length - 2 && pts[k + 1][1] <= at) k++; py = (pts[k][1] + pts[k + 1][1]) / 2; }
     pin.style.left = x + 'px'; pin.style.top = py + 'px';
   };
-  addEventListener('scroll', upd, { passive: true }); $('lists').addEventListener('scroll', upd, { passive: true }); upd();
+  addEventListener('scroll', upd, { passive: true }); $(wide ? 'hnav' : 'lists').addEventListener('scroll', upd, { passive: true }); upd();
 }
 
 /* ---------- close-up of Makkah ----------
@@ -2216,7 +2311,7 @@ WIRE.photos = c => { $('pg').onclick = e => { const b = e.target.closest('[data-
 VIEW.quiz = c => {
   if (!st.o) st.o = shuffle(c.a.map((t, k) => ({ t, ok: k === 0 })));
   return `<div class="quiz"><h2>${fx(c.q)}</h2><div class="opts" id="qo">${st.o.map((o, k) => { const cls = st.pick == null ? '' : o.ok ? 'right' : st.pick === k ? 'wrong' : '';
-    return `<button class="opt ${cls}" data-k="${k}" ${st.pick != null ? 'disabled' : ''}><span class="ot">${fx(o.t)}</span>${st.pick == null ? '' : o.ok ? TICK : st.pick === k ? CROSS : ''}</button>`; }).join('')}</div><p class="why" aria-live="polite">${st.pick == null ? '' : (st.o[st.pick].ok ? 'That’s right. ' : 'Not quite. ') + fx(c.why)}</p></div>`;
+    return `<button class="opt ${cls}" data-k="${k}" ${st.pick != null ? 'disabled' : ''}>${ltr(k, st.pick == null ? '' : o.ok ? TICK : st.pick === k ? CROSS : '')}<span class="ot">${fx(o.t)}</span></button>`; }).join('')}</div><p class="why" aria-live="polite">${st.pick == null ? '' : (st.o[st.pick].ok ? 'That’s right. ' : 'Not quite. ') + fx(c.why)}</p></div>`;
 };
 WIRE.quiz = c => { $('qo').onclick = e => { const b = e.target.closest('.opt'); if (!b || st.pick != null) return; st.pick = +b.dataset.k; if (st.o[st.pick].ok) tone('ok'); else miss(c); st.done = true; setReady(true); rerender(); bump(document.querySelector('#qo .opt.right')); nope(document.querySelector('#qo .opt.wrong')); }; };
 
@@ -2268,7 +2363,7 @@ function markDone() {
 /* the question that leads into the next lesson, over that lesson's own picture */
 function hook(id, n, then) {
   const N = LESSONS[n], d = document.createElement('div');
-  d.className = 'hook'; d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'What happens next');
+  d.className = 'hook'; d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'What happened next');
   d.innerHTML = `<div class="hkp" style="background-image:url(${N.deep ? `img/d-${n}.webp` : IMG(N.thumb)})"></div><button class="ib hkx" aria-label="Back to chapters">${CROSS}</button><div class="hkt"><p>${fx(HOOKS[id]).replace(/(\S+) (<span class="saw">ﷺ<\/span>)/g, '<span class="sawn">$1\u00a0$2</span>')}</p><button class="btn main">Find out</button></div>`;
   document.body.appendChild(d); tone('page');
   $('reader').inert = true;
@@ -2323,6 +2418,8 @@ function wirePoem(list, whole) {
     stopAudio(); at = n; loaded = n;
     pa = pa || new Audio(); pa.src = POEM[list[n]][2]; pa.currentTime = 0;
     pa.onplay = pa.onpause = icon;
+    const perr = on => { const at0 = (bar && bar.parentNode) || btn; let p = at0.nextElementSibling; if (!(p && p.classList.contains('aerr'))) p = null; if (!on) { if (p) p.remove(); return; } if (!p) { p = document.createElement('p'); p.className = 'aerr'; p.setAttribute('role', 'status'); at0.after(p); } p.textContent = 'The recitation didn’t load. Check the internet and try again.'; };
+    pa.onerror = () => { loaded = -1; icon(); perr(true); }; pa.onplaying = () => perr(false);
     const tot = list.reduce((t, k) => t + POEM[k][3], 0), before = list.slice(0, n).reduce((t, k) => t + POEM[k][3], 0);
     pa.ontimeupdate = () => { if (bar) bar.style.width = Math.min(100, (before + pa.currentTime) / tot * 100) + '%'; };
     pa.onended = () => { if (at + 1 < list.length) go(at + 1); else { loaded = -1; at = 0; if (bar) bar.style.width = '0'; icon(); mark(); } };
@@ -2366,6 +2463,22 @@ function hideSheet() {
 }
 const sndLabel = () => { $('sndBtn').textContent = S.sound === false ? 'Sound off' : 'Sound on'; };
 $('sndBtn').onclick = () => { S.sound = S.sound === false; save(); sndLabel(); if (S.sound) tone('pop'); }; sndLabel();
+const tszLabel = () => { $('tszBtn').textContent = S.big ? 'Text size: Large' : 'Text size: Standard'; document.documentElement.classList.toggle('big', !!S.big); };
+$('tszBtn').onclick = () => { S.big = !S.big; save(); tszLabel(); }; tszLabel();
+/* his life in order, from the year or age each lesson gives */
+function timelineSheet() {
+  const lab = w => /^YEAR /i.test(w) ? w.slice(5) : w.replace(/^AGE /i, 'Age ');
+  const rows = [['Before 570', null, COURSE[0]], ...ORDER.filter(id => LESSONS[id] && LESSONS[id].when).map(id => [lab(LESSONS[id].when), id])];
+  let prev = null;
+  const li = rows.map(([w, id, C], k) => { const done = id ? S.done[id] : chFull(C), h = `<li class="${done ? 'done' : ''}${w === prev ? ' same' : ''}" style="--k:${Math.min(k, 12)}">${w === prev ? '' : `<span class="ty">${fx(w)}</span>`}<button ${id ? `data-tl="${id}"` : `data-tc="${C.id}"`}>${fx(id ? LESSONS[id].title : C.title)}${CHEV}</button></li>`; prev = w; return h; }).join('');
+  openSheet(`<h3>Timeline</h3><ol class="tline" id="tline">${li}</ol>`);
+  $('tline').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const h = b.dataset.tl ? 'l-' + b.dataset.tl : 'c-' + b.dataset.tc;
+    if (b.dataset.tl) pushed = true;
+    if (sheetStep) { sheetStep = false; addEventListener('popstate', () => { location.hash = h; }, { once: true }); history.back(); } else { hideSheet(); location.hash = h; }
+  };
+}
 $('scrim').onclick = closeSheet; $('sheetX').onclick = closeSheet;
 $('aboutBtn').onclick = () => openSheet(`<h3>About</h3><p>The Sīrah is the story of the life of the Prophet <span class="saw">ﷺ</span>. Many well-known stories about it are not authentic, so this app keeps to what is established, and leaves the rest out.</p><p>The whole Sīrah is told here in 20 chapters, from Arabia before Islam to his passing <span class="saw">ﷺ</span>, then his family, his battles and facts about him.</p>`);
 $('credBtn').onclick = () => openSheet(`<h3>Credits</h3><ul>${CREDITS.map(c => `<li>${c[1]}. ${c[2]}, ${c[3]}. <a href="${c[4]}" target="_blank" rel="noopener">Source</a></li>`).join('')}<li>Poem: al-Urjūzah as-Sunniyyah by Shaykh al-Amīn Muwāfiqī, recited by Zafar an-Nutayfāt (Āyah Channel).</li><li>Recitation: al-Walīd ibn Khālid ash-Shamsān, from his recordings on YouTube. A few āyahs: Muhammad Siddīq al-Minshāwī, from Quran.com (Quran Foundation).</li><li>Map outline: Natural Earth, public domain.</li><li>Makkah height map: Terrain Tiles (Mapzen, Amazon Open Data), from NASA SRTM data.</li></ul>`);
@@ -2420,14 +2533,15 @@ const TEST = (() => {
       if (!el) return;
       const x = queue.shift(); if (!x) { finish(); return; }
       const a = ask(x), box = el.querySelector('.tq');
-      box.innerHTML = `<div class="tqq"><h2>${fx(x.q)}</h2><div class="opts${a.two ? ' two' : ''}">${a.o.map((t, j) => `<button class="opt" data-j="${j}"><span class="ot">${fx(t[0])}</span></button>`).join('')}</div><div class="tnx" aria-live="polite"></div></div>`;
+      box.innerHTML = `<div class="tqq"><h2>${fx(x.q)}</h2><div class="opts${a.two ? ' two' : ''}">${a.o.map((t, j) => `<button class="opt" data-j="${j}">${a.two ? '' : ltr(j)}<span class="ot">${fx(t[0])}</span></button>`).join('')}</div><div class="tnx" aria-live="polite"></div></div>`;
       el.scrollTop = 0;
       box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
         const ok = a.o[+b.dataset.j][1];
-        box.querySelectorAll('.opt').forEach((e, j) => { e.disabled = true; if (a.o[j][1]) { e.classList.add('right'); e.insertAdjacentHTML('beforeend', TICK); } });
+        const mk = (e, ic) => { const l = e.querySelector('.lt'); if (l) l.innerHTML = ic; else e.insertAdjacentHTML('beforeend', ic); };
+        box.querySelectorAll('.opt').forEach((e, j) => { e.disabled = true; if (a.o[j][1]) { e.classList.add('right'); mk(e, TICK); } });
         if (!(x.i in first)) first[x.i] = ok;
         if (ok) { tone('ok'); el.querySelectorAll('.tpips i')[right++].classList.add('on'); timer = setTimeout(show, 650); return; }
-        nope(b); b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', CROSS); queue.push(x);
+        nope(b); b.classList.add('wrong'); mk(b, CROSS); queue.push(x);
         const nx = box.querySelector('.tnx'); nx.innerHTML = `${x.w ? `<p>${fx(x.w)}</p>` : ''}<button class="btn main">Next</button>`;
         nx.querySelector('.btn').onclick = show; nx.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
       });
@@ -2617,6 +2731,6 @@ addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate()
 setTimeout(checkUpdate, 4000);
 }
 </script>
-<script src="game.js?v=2026-12-17a"></script>
+<script src="game.js?v=2026-12-21a"></script>
 </body>
 </html>
